@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#171820;--paper:#f7f5ef;--lime:#d7ff57;--pink:#ff7caa;--blue:#91b8ff;--muted:#696b76;--line:#dedbd1;--card:#fffefa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--paper)!important;color:var(--ink)!important;font-family:'Space Grotesk',sans-serif!important}
+.site-nav{position:sticky;top:0;z-index:99;display:flex!important;align-items:center;justify-content:space-between;gap:1rem;padding:14px clamp(16px,5vw,64px)!important;background:rgba(247,245,239,.94)!important;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)!important;font:600 .84rem 'Space Grotesk',sans-serif!important}
+.site-nav .brand{color:var(--ink)!important;text-decoration:none!important;font-size:1rem;font-weight:700;letter-spacing:-.05em;white-space:nowrap}.site-nav .brand span{color:#8c8e98}
+.site-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:clamp(8px,1.7vw,22px)}
+.site-nav .nav-links a{color:#62636b!important;text-decoration:none!important;font-size:.78rem;font-weight:600;padding:7px 0;border-bottom:2px solid transparent}
+.site-nav .nav-links a:hover,.site-nav .nav-links a[aria-current=page]{color:var(--ink)!important;border-color:var(--pink)}
+body>.wrap,body>main,.wrap{max-width:1120px!important}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.045em}
+h1{font-weight:700!important;line-height:1.02!important}
+p{line-height:1.7}
+a{ text-underline-offset:3px}
+button{font-family:'Space Grotesk',sans-serif}
+footer{color:var(--muted)!important}
+.site-nav+ .wrap{padding-top:0}
+@media(max-width:760px){.site-nav{align-items:flex-start;flex-direction:column}.site-nav .nav-links{justify-content:flex-start;gap:8px 16px}.site-nav .nav-links a{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
