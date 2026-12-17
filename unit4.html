@@ -3,203 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soda Pop Tiles</title>
+<title>Unit 4: 3D Scanner | AVA / INNOVATES</title>
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root {
-    --accent: #4a6fa5;
-    --accent-dark: #334e75;
-    --bg: #f5f7fa;
-    --card: #ffffff;
-    --text: #2d3436;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: Georgia, 'Times New Roman', serif;
-    background: var(--bg);
-    color: var(--text);
-    margin: 0;
-    padding: 0;
-    line-height: 1.7;
-  }
-  header {
-    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-    color: #fff;
-    text-align: center;
-    padding: 3rem 1rem 2.5rem;
-  }
-  header h1 {
-    margin: 0;
-    font-size: 2.2rem;
-    letter-spacing: 1px;
-  }
-  header p {
-    margin: 0.5rem 0 0;
-    font-style: italic;
-    opacity: 0.9;
-  }
-  main {
-    max-width: 800px;
-    margin: -1.5rem auto 3rem;
-    padding: 0 1rem;
-  }
-  section {
-    background: var(--card);
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    padding: 1.5rem 2rem;
-    margin-bottom: 1.5rem;
-  }
-  h2 {
-    color: var(--accent-dark);
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 0.4rem;
-    margin-top: 0;
-    font-size: 1.4rem;
-  }
-  code {
-    background: #eef1f6;
-    color: #c0392b;
-    padding: 0.15em 0.4em;
-    border-radius: 4px;
-    font-family: 'Courier New', monospace;
-    font-size: 0.95em;
-  }
-  em { color: var(--accent-dark); }
-  footer {
-    text-align: center;
-    color: #888;
-    font-size: 0.9rem;
-    padding-bottom: 2rem;
-  }
+  .scanner-content { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .scanner-content section { margin: 0 0 2rem; }
+  .scanner-content h2 { margin-bottom: .8rem; }
+  .scanner-content p { line-height: 1.75; margin: 0 0 1rem; }
+  .scanner-content .subtitle { font-style: italic; opacity: .8; margin-top: -.5rem; }
+  .project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .project-gallery figure { margin: 0; }
+  .project-gallery img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .project-gallery figcaption { margin-top: .45rem; font-size: .95rem; }
+  .peer-note { padding: 1rem; border-left: 4px solid #4a6fa5; background: #f5f7fa; }
 </style>
-<link rel="stylesheet" href="assets/site.css"></head>
+</head>
 <body>
-<nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html">AVA<span> / </span>INNOVATES</a><div class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="unit0.html">Prototypes</a><a href="unit1-piezo-keypad.html">Arduino</a><a href="unit2.html">3D Scanner</a><a href="unit3.html">Game Design</a><a aria-current="page" href="unit4.html">Unit 4</a><a href="catch-the-blocks.html">Arcade</a></div></nav>
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="brand" href="index.html">AVA<span> / </span>INNOVATES</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="unit0.html">Prototypes</a><a href="unit1-piezo-keypad.html">Arduino</a>
+    <a href="unit2.html">3D Scanner</a><a href="unit3.html">Game Design</a>
+    <a aria-current="page" href="unit4.html">Unit 4</a><a href="catch-the-blocks.html">Arcade</a>
+  </div>
+</nav>
+
 <header>
-  <h1> Unit 4: 3D Scanner</h1>
-  <p>Stepper Motor and IR Sensor</p>
+  <h1>Unit 4: 3D Scanner</h1>
+  <p>Stepper Motor and IR Distance Sensor</p>
 </header>
-<main>
 
-<section>
-  <h2>Process and Challenges</h2>
-  <p>First, Evan and I started off by attempting to wire the NEMA 17 stepper motor using this YouTube video:
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/wcLeXXATCR4?si=8eheGaC8AClUrWIk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <p>But we were having trouble with the multimeter getting the correct voltage.</p>
-  <p>To fix the problem we had to take out all the wires and use a lot of trial and error until we figured out that there may have been something wrong with the multimeter</p>
-  <p> After figuring out the voltage, we used this code: 
-<code>#include <math.h>
+<main class="scanner-content">
+  <section>
+    <h2>Process and Challenges</h2>
+    <p>My partner and I planned to build a 3D scanner using a NEMA 17 stepper motor, a rotating turntable, and an infrared (IR) distance sensor. Our goal was to keep the IR sensor facing an object while the object rotated, allowing us to collect distance measurements from multiple angles. Eventually, we wanted to use these measurements to create a 3D model.</p>
 
-const int irPin = A0;
+    <p>Originally, we planned to build a pulley system that would move the scanner. However, we realized that we needed to make sure the IR sensor was calibrated and producing reliable readings before adding a more complicated movement system. Instead, we simplified our design by keeping the IR sensor stationary and using the stepper motor to rotate the object on a turntable.</p>
 
-void setup() {
-  Serial.begin(9600);
-}
+    <p>We started by wiring the NEMA 17 stepper motor to an Arduino using an A4988 motor driver. This took some trial and error because we had to make sure the motor wires were connected in the correct order and that the driver was properly calibrated. We adjusted the driver's potentiometer and changed the wire order until the motor finally started moving correctly. We also modified the code to match our actual Arduino pin connections so the Arduino could control the motor's rotation.</p>
 
-void loop() {
+    <p>For the IR scanner, we followed a wiring guide and adapted the sensor wires so they could connect to the Arduino. At first, we used electrical tape to hold the connections together, but the wires were not secure enough. We improved the design by crimping the connections, which made the sensor connection much more reliable.</p>
 
-  // Take 10 readings to reduce noise
-  long total = 0;
+    <p>Once the sensor was wired, we tested its readings and worked on calibration by comparing how the measurements changed as objects moved closer to or farther away from the sensor. This was important because we needed accurate distance measurements for the scanner to eventually create a 3D model.</p>
 
-  for (int i = 0; i < 10; i++) {
-    total += analogRead(irPin);
-    delay(5);
-  }
+    <p>Our original idea for moving the object also changed during the process. We first considered using a pulley or conveyor-style system, but a rotating turntable seemed more practical because it could keep the scanner stationary while the object rotated. We found and 3D printed parts for a turntable, but the first base did not fit our stepper motor correctly. We had to resize the model in Bambu Studio and print another version.</p>
 
-  // Calculate average reading
-  float sensorValue = total / 10.0;
+    <p>We also had printing problems because one printer had a nozzle issue. When we tested the incomplete turntable, it rotated shakily and scraped against the base. This taught us that every printed piece needs to fit together as part of the complete system, not just work by itself.</p>
 
-  // Convert reading into voltage
-  float voltage = sensorValue * (5.0 / 1023.0);
+    <p>In our final setup, we attached the turntable to the stepper motor and used hot glue to make the platform more stable. We placed the IR scanner on a cardboard box directly facing the turntable. The motor and sensor used separate Arduinos, connected through pin 7 and GND so that the systems could communicate and stay synchronized.</p>
 
-  // Calculate distance in centimeters
-  float distance = 29.988 * pow(voltage, -1.173);
+    <p>We were able to rotate an object and collect distance readings as it spun. Although we did not have time to create the final 3D plot or build the second stepper motor system that would move the scanner vertically, we successfully created a working foundation for a 3D scanner.</p>
 
-  // Check measuring range
-  if (distance >= 10 && distance <= 80) {
+    <p>A specific challenge that changed our design was realizing that we could not build everything at once. Instead of focusing on the pulley system first, we focused on getting accurate IR readings and a working turntable. This made the project more manageable and helped us understand each part of the system before combining them.</p>
 
-    // Display distance
-    Serial.print("Distance_cm:");
-    Serial.println(distance);
+    <p class="peer-note"><strong>Peer-support moment to complete:</strong> Add one real example of how your partner, a classmate, or teacher helped solve a problem, such as calibrating the motor driver, checking the wiring, resizing the turntable model, or interpreting the IR readings.</p>
+  </section>
 
-  } else {
-    Serial.println("Out of range");
-  }
+  <section>
+    <h2>Reflection</h2>
+    <p>Throughout this project, my partner and I learned how to combine electronics, coding, 3D printing, and mechanical design to create a working prototype. We faced challenges with motor wiring, IR sensor connections, calibration, and 3D-printed parts, but we solved many of these problems through testing and trial and error.</p>
 
-  delay(100);
-}
-</code></p>
-<p>For the IR Scanner, we used Colin’s journal entry from last year to figure out the wiring.
-We had to strip the wires of the IR scanner because they would not go into the Arduino, but the wires kept falling out of the holes, so we stripped them even more, but this problem still continued. So we decided to use Male-to-Female jumper wires by inserting the open wire into the female side and securing it with electrical tape and putting the male side directly into the arduino.</p>
-<p>Wiring: Black - GND Red - 5V White - A0</p>
-<p>We then asked ChatGPT: can you make the code calculate the distance for arduino to connect to an IR distance sensor <code>#include <math.h>
-<p>With this code it kept giving me an error message: Error: programmer is not responding
-Warning: attempt 1 of 10: not in sync: resp=0x00</p>
-<p>But I figured out that the Arduino IDE app was connecting to the wrong port, but anther problem that occurred was the scanner kept glitching and not detecting any object and it was also not syncing with the Serial Plotter to create the graph so I asked ChatGPT to make me a new code with these qualities 
-</p>
+    <p>One of the most important things I learned was that it is helpful to test individual components before combining them into a larger system. We originally wanted to build a more complicated pulley system, but simplifying our design helped us focus on getting the basic components working first.</p>
 
-const int irPin = A0;
+    <p>I also learned how small problems can affect an entire project. Loose sensor wires, incorrect motor connections, or slightly incorrect 3D-printed dimensions could prevent the entire system from working properly. This project helped me improve my debugging and problem-solving skills because we constantly had to identify problems, test possible solutions, and make adjustments.</p>
 
-void setup() {
-  Serial.begin(9600);
-}
+    <p>Even though we did not finish the complete 3D scanner, we successfully built a system that could rotate an object and collect distance measurements. This gave us a strong foundation for continuing the project.</p>
+  </section>
 
-void loop() {
+  <section>
+    <h2>Next Steps</h2>
+    <p>If I continued this project, I would finish the turntable supports so that the platform could rotate smoothly without shaking or scraping against the base.</p>
 
-  // Average 10 readings
-  long total = 0;
+    <p>I would also build the second stepper motor mechanism to move the IR sensor vertically. This would allow the scanner to collect measurements at different heights instead of only measuring around one horizontal level.</p>
 
-  for (int i = 0; i < 10; i++) {
-    total += analogRead(irPin);
-    delay(5);
-  }
+    <p>Another important next step would be creating software that records the sensor's distance reading and the stepper motor's rotation angle at the same time. By combining the distance, angle, and vertical position measurements, we could calculate points in 3D space and eventually generate a 3D model.</p>
 
-  float sensorValue = total / 10.0;
+    <p>The most important skill I would continue using is debugging. This project showed me that small problems with wiring, measurements, calibration, or 3D-printed dimensions can affect the entire system. Being able to identify and fix these problems is important when building more complicated engineering projects.</p>
+  </section>
 
-  // Convert to voltage
-  float voltage = sensorValue * (5.0 / 1023.0);
-
-  // Calculate distance
-  float distance = 29.988 * pow(voltage, -1.173);
-
-  // Only send numbers to the graph
-  if (voltage > 0 && distance >= 10 && distance <= 80) {
-    Serial.println(distance);
-  } 
-  else {
-    Serial.println(0);
-  }
-
-  delay(100);
-}
-</code></p>
-<p>Then we used the Serial Plotter to create a graph of the Voltage vs. Distance
-</p>
-</section>
-
-<section>
-  <h2>Reflection</h2>
-  <p>Throughout this project, Evan and I learned how to wire and troubleshoot an Arduino, stepper motor, and IR distance sensor. Although we faced challenges with the multimeter, loose wires, and Arduino connection errors, we solved them through trial and error. We also learned how to use code and the Serial Plotter to measure and graph voltage versus distance. This helped us build a foundation for creating our 3D scanner.</p>
-</section>
-
-<section>
-  <h2>Next Steps</h2>
-  <p>Our next step is to combine the stepper motor and IR sensor. The motor will rotate the platform while the IR sensor measures the distance of the object at different angles. We will collect these measurements and use them to generate a 3D model of the scanned object.</p>
-</section>
-
-<sections>
-  <img src="IMG_5377.jpg" alt="Project Screenshot" width="500">
-  <p>Graph</p>
-  <img src="IMG_5378.jpg" alt="Project Screenshot" width="500">
-  <p>Stepper Motor Wiring</p>
-  <img src="IMG_5379.jpg" alt="Project Screenshot" width="500">
-  <p>IR Scanner Wiring</p>
-  <img src="IMG_5380.jpg" alt="Project Screenshot" width="500">
-  <p>Using Multimeter to find voltage</p>
-  <img src="IMG_5381.jpg" alt="Project Screenshot" width="500">
-  <p>Stepper Motor</p>
-  <img src="IMG_5376.PNG" alt="Project Screenshot" width="500">
-  <p>A4988 stepper motor driver module</p>
-  
-  
-</sections>
+  <section>
+    <h2>Project Documentation</h2>
+    <p><a href="https://evanh1738.github.io/assignments/stepper-scanner-check-in.html" target="_blank" rel="noopener noreferrer">Original Project Documentation</a></p>
+    <div class="project-gallery">
+      <figure><img src="IMG_5377.jpg" alt="3D scanner project screenshot"><figcaption>Project Screenshot</figcaption></figure>
+      <figure><img src="IMG_5378.jpg" alt="Graph of sensor readings"><figcaption>Graph</figcaption></figure>
+      <figure><img src="IMG_5379.jpg" alt="Stepper motor wiring"><figcaption>Stepper Motor Wiring</figcaption></figure>
+      <figure><img src="IMG_5380.jpg" alt="IR scanner wiring"><figcaption>IR Scanner Wiring</figcaption></figure>
+      <figure><img src="IMG_5381.jpg" alt="Using a multimeter to find voltage"><figcaption>Using Multimeter to Find Voltage</figcaption></figure>
+      <figure><img src="IMG_5376.PNG" alt="A4988 stepper motor driver module"><figcaption>A4988 Stepper Motor Driver Module</figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
